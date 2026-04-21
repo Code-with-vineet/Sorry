@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Sorry Cutie? Let Me Make It Up 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffe6f0 0%, #ffd9e8 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* floating hearts background */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 1.2rem;
+            opacity: 0.3;
+            animation: floatHeart 12s infinite ease-in-out;
+            color: #ff90b5;
+            user-select: none;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% { opacity: 0.5; }
+            80% { opacity: 0.4; }
+            100% {
+                transform: translateY(-20vh) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        /* main sorry card */
+        .sorry-card {
+            position: relative;
+            z-index: 10;
+            max-width: 680px;
+            width: 100%;
+            background: rgba(255, 252, 250, 0.96);
+            backdrop-filter: blur(4px);
+            border-radius: 56px;
+            box-shadow: 0 30px 50px rgba(255, 80, 120, 0.25), 0 10px 25px rgba(0, 0, 0, 0.05);
+            padding: 2rem 1.8rem 2.5rem;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 200, 215, 0.9);
+            text-align: center;
+        }
+
+        /* sticker illustration */
+        .sticker-pack {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .sticker {
+            background: #fff0f5;
+            border-radius: 100px;
+            padding: 8px 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 12px rgba(255, 100, 130, 0.15);
+            border: 1px solid #ffbfd5;
+            animation: bounceSoft 3s infinite ease;
+        }
+
+        @keyframes bounceSoft {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .sticker span {
+            font-size: 2rem;
+        }
+
+        .sticker p {
+            font-weight: 600;
+            color: #e85d8e;
+            font-size: 0.9rem;
+        }
+
+        /* heading */
+        .sorry-heading {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff7196, #ffac6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 10px 0 5px;
+            letter-spacing: 2px;
+            animation: gentlePulse 2s infinite;
+        }
+
+        @keyframes gentlePulse {
+            0% { filter: drop-shadow(0 0 2px #ffb7c5);}
+            50% { filter: drop-shadow(0 0 15px #ff90b0);}
+            100% { filter: drop-shadow(0 0 2px #ffb7c5);}
+        }
+
+        .subtitle {
+            color: #e2739a;
+            font-weight: 500;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* flirt line section - the apology game */
+        .flirt-zone {
+            background: #fff7f9;
+            border-radius: 48px;
+            padding: 25px 20px;
+            margin: 15px 0 20px;
+            box-shadow: 0 12px 22px rgba(255, 100, 130, 0.12);
+            border: 2px solid #ffe2ed;
+        }
+
+        .flirt-line {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #c2537a;
+            background: #fff0f5;
+            padding: 20px 15px;
+            border-radius: 60px;
+            margin: 15px 0;
+            line-height: 1.4;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .flirt-emoji {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 20px 0 10px;
+            flex-wrap: wrap;
+        }
+
+        .flirt-btn {
+            font-size: 1.2rem;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-family: 'Quicksand', sans-serif;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 5px 0 #d6a3b7;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .forgive-btn {
+            background: #ffb7cd;
+            color: white;
+        }
+
+        .forgive-btn:hover {
+            transform: translateY(-3px);
+            background: #ff9ebb;
+            box-shadow: 0 8px 0 #c28ba2;
+        }
+
+        .another-btn {
+            background: #ffe2ec;
+            color: #c2537a;
+        }
+
+        .another-btn:hover {
+            transform: translateY(-3px);
+            background: #ffd5e2;
+            box-shadow: 0 8px 0 #c28ba2;
+        }
+
+        /* response area */
+        .response-area {
+            margin-top: 20px;
+            min-height: 80px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #d4688f;
+            padding: 10px;
+        }
+
+        /* love forever footer */
+        .forever-footer {
+            margin-top: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #f5a3c2, #ff88ae);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            border-top: 2px dashed #ffbfd0;
+            padding-top: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        /* sparkle effect */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #ffefc0, #ffb3cc);
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 9999;
+            filter: blur(1px);
+        }
+
+        /* heart rain */
+        .floating-heart-burst {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.8rem;
+            animation: floatUp 1.6s ease-out forwards;
+            z-index: 10000;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-150px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .sorry-card { padding: 1.5rem; }
+            .sorry-heading { font-size: 1.8rem; }
+            .flirt-line { font-size: 1.2rem; }
+            .flirt-btn { font-size: 1rem; padding: 8px 20px; }
+            .sticker span { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="floating-hearts" id="floatingHeartsContainer"></div>
+
+<div class="sorry-card" id="sorryCard">
+    <!-- sticker-style illustration -->
+    <div class="sticker-pack">
+        <div class="sticker">
+            <span>🥺💗</span>
+            <p>i'm sorry</p>
+        </div>
+        <div class="sticker">
+            <span>🌸💕</span>
+            <p>forgive me?</p>
+        </div>
+        <div class="sticker">
+            <span>✨😘</span>
+            <p>flirt mode on</p>
+        </div>
+    </div>
+
+    <!-- heading -->
+    <div class="sorry-heading">
+        🌸 Oops... I'm Sorry! 🌸
+    </div>
+    <div class="subtitle">
+        <i class="fas fa-heart-broken"></i> Let me make it up to you with some flirt lines <i class="fas fa-smile-wink"></i>
+    </div>
+
+    <!-- flirt line area (apology + pickup lines) -->
+    <div class="flirt-zone">
+        <div id="flirtLineDisplay" class="flirt-line">
+            <span class="flirt-emoji">🥺💖</span>
+            <span id="lineText">Are you a magician? Because whenever I look at you, everyone else disappears — and I'm sorry for disappearing from your good side!</span>
+        </div>
+        <div class="action-buttons">
+            <button class="flirt-btn forgive-btn" id="forgiveBtn"><i class="fas fa-heart"></i> Forgive Me! 💕</button>
+            <button class="flirt-btn another-btn" id="anotherLineBtn"><i class="fas fa-grin-tongue-squint"></i> Another Flirt Line 😘</button>
+        </div>
+        <div id="responseMsg" class="response-area"></div>
+    </div>
+
+    <div class="forever-footer">
+        <i class="fas fa-infinity"></i> I'll flirt my way back to your heart 💘 <i class="fas fa-heartbeat"></i>
+    </div>
+</div>
+
+<script>
+    // Collection of funny, romantic flirt lines to say sorry — each line is a cute apology + pickup
+    const flirtLines = [
+        { text: "Are you a magician? Because whenever I look at you, everyone else disappears — and I'm sorry for disappearing from your good side! ✨", emoji: "🎩💕" },
+        { text: "Is your name Google? Because you have everything I've been searching for — including the forgiveness I'm begging for! 😅💖", emoji: "🔍🥺" },
+        { text: "Do you have a Band-Aid? Because I just scraped my knee falling for you... and also I'm sorry for being an idiot! 🩹😘", emoji: "🩹💗" },
+        { text: "Are you WiFi? Because I'm feeling a strong connection — and I'm sorry for any disconnection I caused! 📶💕", emoji: "📶😚" },
+        { text: "Do you believe in love at first sight? Or should I walk by again... while apologizing with flowers? 🌹😜", emoji: "👀🌸" },
+        { text: "Are you made of sugar and spice? Because you're everything nice — and I'm sorry for being a little sour sometimes! 🍬💖", emoji: "🍭🥺" },
+        { text: "Can I follow you home? Because my parents always told me to follow my dreams — and my dream is you forgiving me! 🏠💫", emoji: "🌙💕" },
+        { text: "Is your name Chapstick? 'Cause you're da balm — and I need your sweet kiss of forgiveness! 💋😘", emoji: "💄😚" },
+        { text: "Are you a time traveler? Because I see you in my future forever — but first, please forgive this sorry fool! ⏰💗", emoji: "🕰️💖" },
+        { text: "If you were a vegetable, you'd be a cute-cumber! And I'm sorry if I ever made you feel sour — let me make it sweet again! 🥒💚", emoji: "🥒😅" },
+        { text: "Do you like raisins? How do you feel about a date? A sorry-date with me? I'll make it the cutest ever! 📅🍇", emoji: "🍇💕" },
+        { text: "Are you a camera? Because every time I look at you, I smile — and I'm sorry if I ever made that smile fade! 📸😊", emoji: "📸💖" },
+        { text: "You must be a shooting star, because you light up my whole sky — please forgive this silly human who adores you! 🌠💫", emoji: "✨🥰" }
+    ];
+
+    let currentIndex = 0;
+    let forgiven = false;
+
+    // DOM elements
+    const lineTextSpan = document.getElementById('lineText');
+    const flirtEmojiSpan = document.querySelector('#flirtLineDisplay .flirt-emoji');
+    const forgiveBtn = document.getElementById('forgiveBtn');
+    const anotherBtn = document.getElementById('anotherLineBtn');
+    const responseDiv = document.getElementById('responseMsg');
+    const sorryCard = document.getElementById('sorryCard');
+
+    // Function to update the displayed flirt line with smooth animation
+    function updateFlirtLine(index, direction = 'next') {
+        const line = flirtLines[index];
+        const newText = line.text;
+        const newEmoji = line.emoji;
+        
+        // animation effect
+        const container = document.getElementById('flirtLineDisplay');
+        container.style.transition = 'opacity 0.2s, transform 0.2s';
+        container.style.opacity = '0';
+        container.style.transform = 'translateY(8px)';
+        
+        setTimeout(() => {
+            lineTextSpan.innerText = newText;
+            flirtEmojiSpan.innerHTML = newEmoji;
+            container.style.opacity = '1';
+            container.style.transform = 'translateY(0)';
+            setTimeout(() => {
+                container.style.transition = '';
+            }, 250);
+        }, 150);
+    }
+
+    // Show random new flirt line (cycling but randomish)
+    function showRandomFlirtLine() {
+        if (forgiven) {
+            // If already forgiven, just show cute message but still allow new lines
+            responseDiv.innerHTML = `<div style="background:#fff0f5; border-radius:30px; padding:10px;"><i class="fas fa-heart" style="color:#ff5f8e;"></i> You already forgave me! But here's another cute line anyway... 😘💖</div>`;
+            setTimeout(() => {
+                if(responseDiv.innerHTML.includes("already forgave")) {
+                    // clear after 2 sec but not if new response appears
+                }
+            }, 2000);
+        }
+        let newIndex = Math.floor(Math.random() * flirtLines.length);
+        while (newIndex === currentIndex && flirtLines.length > 1) {
+            newIndex = Math.floor(Math.random() * flirtLines.length);
+        }
+        currentIndex = newIndex;
+        updateFlirtLine(currentIndex);
+        createSparklesAround(anotherBtn);
+    }
+
+    // Handle FORGIVE button click - the big romantic sorry acceptance
+    function handleForgive() {
+        if (forgiven) {
+            // already forgiven, but show extra love
+            responseDiv.innerHTML = `
+                <div style="background: #ffeef4; border-radius: 40px; padding: 12px; animation: fadeUp 0.4s ease;">
+                    <i class="fas fa-heart" style="color:#ff5f8e;"></i> You already forgave me, silly! I love you endlessly! 💕
+                </div>
+            `;
+            burstHearts(20);
+            createSparklesAround(forgiveBtn);
+            return;
+        }
+        
+        forgiven = true;
+        
+        // Disable buttons? No, but change forgive button text maybe
+        forgiveBtn.innerHTML = '<i class="fas fa-heart"></i> Forgiven! 💖';
+        forgiveBtn.style.background = '#ff9ec2';
+        
+        // Sweet apology acceptance message
+        responseDiv.innerHTML = `
+            <div style="background: #fff0f5; border-radius: 48px; padding: 18px; animation: fadeUp 0.6s ease;">
+                <i class="fas fa-kiss-wink-heart" style="color:#ff5f8e; font-size: 2rem;"></i>
+                <p style="font-size: 1.3rem; font-weight: bold; margin: 8px 0;">💗 YAY! You forgave me! 💗</p>
+                <p style="font-size: 1rem;">I promise to make you smile every single day. You're my absolute everything! 😘💕</p>
+                <p><i class="fas fa-heart"></i> I love you more than all the stars! <i class="fas fa-heart"></i></p>
+            </div>
+        `;
+        
+        // Big celebration: heart burst, sparkles, and floating message
+        burstHearts(50);
+        createSparklesAround(forgiveBtn);
+        
+        // floating sweet message
+        const floatingMsg = document.createElement('div');
+        floatingMsg.innerText = '💖 You just made my heart explode with happiness! 💖';
+        floatingMsg.style.position = 'fixed';
+        floatingMsg.style.bottom = '30%';
+        floatingMsg.style.left = '50%';
+        floatingMsg.style.transform = 'translateX(-50%)';
+        floatingMsg.style.backgroundColor = '#ffecf0';
+        floatingMsg.style.color = '#d45a82';
+        floatingMsg.style.padding = '12px 24px';
+        floatingMsg.style.borderRadius = '50px';
+        floatingMsg.style.fontWeight = 'bold';
+        floatingMsg.style.fontSize = '1.1rem';
+        floatingMsg.style.zIndex = '10001';
+        floatingMsg.style.boxShadow = '0 8px 20px rgba(0,0,0,0.1)';
+        floatingMsg.style.border = '2px solid #ffb7cd';
+        floatingMsg.style.animation = 'fadeUp 0.4s ease';
+        document.body.appendChild(floatingMsg);
+        setTimeout(() => floatingMsg.remove(), 3500);
+        
+        // Also change the flirt line to a special "forgiven" line
+        const forgivenLine = { text: "You forgave me! Now I'll love you even more — forever and always! 💖 Thank you, my angel! 🥰", emoji: "💘😇" };
+        lineTextSpan.innerText = forgivenLine.text;
+        flirtEmojiSpan.innerHTML = forgivenLine.emoji;
+        
+        // Disable the "another line" button? No, but you can still see lines but with a twist
+        anotherBtn.innerHTML = '<i class="fas fa-smile"></i> More Sweet Lines 💕';
+    }
+    
+    // Burst hearts effect
+    function burstHearts(count = 35) {
+        const heartSymbols = ['❤️', '💖', '💕', '💗', '💘', '🌸', '✨', '💓', '🥰', '😘'];
+        for (let i = 0; i < count; i++) {
+            const heartEl = document.createElement('div');
+            heartEl.classList.add('floating-heart-burst');
+            const randomHeart = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heartEl.innerHTML = randomHeart;
+            heartEl.style.left = `${Math.random() * window.innerWidth}px`;
+            heartEl.style.bottom = '-30px';
+            heartEl.style.fontSize = `${Math.random() * 28 + 18}px`;
+            heartEl.style.animationDuration = `${Math.random() * 1.5 + 1.2}s`;
+            document.body.appendChild(heartEl);
+            setTimeout(() => heartEl.remove(), 1600);
+        }
+        // extra sparkles
+        for (let s = 0; s < 25; s++) {
+            const extraSpark = document.createElement('div');
+            extraSpark.classList.add('sparkle');
+            extraSpark.style.left = `${Math.random() * window.innerWidth}px`;
+            extraSpark.style.top = `${Math.random() * window.innerHeight}px`;
+            extraSpark.style.width = `${Math.random() * 6 + 3}px`;
+            extraSpark.style.background = '#ffbfa0';
+            document.body.appendChild(extraSpark);
+            setTimeout(() => extraSpark.remove(), 500);
+        }
+    }
+    
+    // Sparkles around element
+    function createSparklesAround(element) {
+        const rect = element.getBoundingClientRect();
+        for (let i = 0; i < 12; i++) {
+            const spark = document.createElement('div');
+            spark.classList.add('sparkle');
+            const x = rect.left + rect.width / 2 + (Math.random() - 0.5) * 70;
+            const y = rect.top + rect.height / 2 + (Math.random() - 0.5) * 50;
+            spark.style.left = `${x}px`;
+            spark.style.top = `${y}px`;
+            spark.style.width = `${Math.random() * 8 + 4}px`;
+            spark.style.height = spark.style.width;
+            spark.style.background = `radial-gradient(circle, #ffe0b5, #ffaac4)`;
+            spark.style.opacity = '0.9';
+            document.body.appendChild(spark);
+            let opacity = 0.9;
+            const timer = setInterval(() => {
+                opacity -= 0.07;
+                spark.style.opacity = opacity;
+                if (opacity <= 0) {
+                    clearInterval(timer);
+                    spark.remove();
+                }
+            }, 30);
+            setTimeout(() => {
+                if (spark.parentNode) spark.remove();
+            }, 700);
+        }
+    }
+    
+    // Background floating hearts
+    function initFloatingHearts() {
+        const container = document.getElementById('floatingHeartsContainer');
+        const heartIcons = ['❤️', '💖', '💕', '💗', '💓', '🌸', '✨', '💘'];
+        for (let i = 0; i < 55; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-float');
+            heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            heart.style.fontSize = `${Math.random() * 26 + 12}px`;
+            heart.style.left = `${Math.random() * 100}%`;
+            heart.style.animationDuration = `${Math.random() * 16 + 8}s`;
+            heart.style.animationDelay = `${Math.random() * 15}s`;
+            heart.style.opacity = Math.random() * 0.5 + 0.1;
+            container.appendChild(heart);
+        }
+        setInterval(() => {
+            if (Math.random() > 0.75) {
+                const newHeart = document.createElement('div');
+                newHeart.classList.add('heart-float');
+                newHeart.innerHTML = ['💖', '💕', '💗', '🌸', '✨'][Math.floor(Math.random() * 5)];
+                newHeart.style.fontSize = `${Math.random() * 20 + 14}px`;
+                newHeart.style.left = `${Math.random() * 100}%`;
+                newHeart.style.animationDuration = `${Math.random() * 12 + 6}s`;
+                newHeart.style.opacity = '0.4';
+                container.appendChild(newHeart);
+                setTimeout(() => { if (newHeart.parentNode) newHeart.remove(); }, 12000);
+            }
+        }, 3500);
+    }
+    
+    // double click hearts effect
+    function addDoubleClickHearts() {
+        document.body.addEventListener('dblclick', (e) => {
+            for (let i = 0; i < 8; i++) {
+                const dblHeart = document.createElement('div');
+                dblHeart.classList.add('floating-heart-burst');
+                dblHeart.innerHTML = ['❤️', '💖', '💘', '🌸', '😘'][Math.floor(Math.random() * 5)];
+                dblHeart.style.left = `${e.clientX + (Math.random() - 0.5) * 60}px`;
+                dblHeart.style.top = `${e.clientY + (Math.random() - 0.5) * 50}px`;
+                dblHeart.style.fontSize = `${Math.random() * 24 + 18}px`;
+                dblHeart.style.animation = 'floatUp 1s ease-out forwards';
+                document.body.appendChild(dblHeart);
+                setTimeout(() => dblHeart.remove(), 1000);
+            }
+        });
+    }
+    
+    // extra animation styles
+    const styleSheet = document.createElement("style");
+    styleSheet.textContent = `
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+            100% { transform: translateX(0); }
+        }
+    `;
+    document.head.appendChild(styleSheet);
+    
+    // hover effect on card
+    sorryCard.addEventListener('mouseenter', () => {
+        sorryCard.style.transform = 'scale(1.01)';
+        sorryCard.style.transition = 'transform 0.2s';
+    });
+    sorryCard.addEventListener('mouseleave', () => {
+        sorryCard.style.transform = 'scale(1)';
+    });
+    
+    // initial load random flirt line
+    function init() {
+        currentIndex = Math.floor(Math.random() * flirtLines.length);
+        const firstLine = flirtLines[currentIndex];
+        lineTextSpan.innerText = firstLine.text;
+        flirtEmojiSpan.innerHTML = firstLine.emoji;
+        initFloatingHearts();
+        addDoubleClickHearts();
+        
+        // small welcome spark
+        setTimeout(() => {
+            const greetMsg = document.createElement('div');
+            greetMsg.innerText = '🥺 Forgive me with a smile? 💕';
+            greetMsg.style.position = 'fixed';
+            greetMsg.style.top = '15px';
+            greetMsg.style.left = '50%';
+            greetMsg.style.transform = 'translateX(-50%)';
+            greetMsg.style.backgroundColor = '#fff0f5';
+            greetMsg.style.padding = '6px 20px';
+            greetMsg.style.borderRadius = '40px';
+            greetMsg.style.fontWeight = '500';
+            greetMsg.style.color = '#e2739a';
+            greetMsg.style.fontSize = '0.9rem';
+            greetMsg.style.zIndex = '1000';
+            greetMsg.style.boxShadow = '0 2px 8px rgba(0,0,0,0.05)';
+            document.body.appendChild(greetMsg);
+            setTimeout(() => greetMsg.remove(), 2800);
+        }, 400);
+    }
+    
+    // event listeners
+    forgiveBtn.addEventListener('click', handleForgive);
+    anotherBtn.addEventListener('click', () => {
+        if (!forgiven) {
+            showRandomFlirtLine();
+        } else {
+            // even after forgiveness, show cute lines but with a loving twist
+            const randomLoveLine = [
+                "You already forgave me, but I'll keep flirting with you forever! 💕",
+                "Forgiven or not, you're still the cutest person ever! 😘",
+                "I just wanted to say: I love you more every second! 💖",
+                "Even after forgiveness, my flirt game is strong for you! 🥰"
+            ];
+            const randomIdx = Math.floor(Math.random() * randomLoveLine.length);
+            responseDiv.innerHTML = `<div style="background:#fff0f5; border-radius:30px; padding:10px;"><i class="fas fa-heart"></i> ${randomLoveLine[randomIdx]}</div>`;
+            createSparklesAround(anotherBtn);
+            setTimeout(() => {
+                if(responseDiv.innerHTML.includes("flirt game")) {
+                    // optional auto-clear after 2 sec
+                }
+            }, 2000);
+            // Also change the flirt line to a random original but with love context
+            const randomLine = flirtLines[Math.floor(Math.random() * flirtLines.length)];
+            lineTextSpan.innerText = randomLine.text + " (still love you!) 💕";
+            flirtEmojiSpan.innerHTML = randomLine.emoji;
+        }
+    });
+    
+    init();
+</script>
+</body>
+</html>
